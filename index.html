@@ -130,6 +130,22 @@
     display:inline-block;margin-top:18px;font-size:13.5px;color:var(--rose);
     border-bottom:1px solid var(--rose-soft);padding-bottom:2px;
   }
+  .note-details{padding:34px 0 38px}
+  .note-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:112px minmax(0,1fr) 28px;gap:20px;align-items:center;border-radius:18px}
+  .note-summary::-webkit-details-marker{display:none}
+  .note-summary:focus-visible{outline:2px solid var(--rose);outline-offset:6px}
+  .note-cover{width:112px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 12px 24px rgba(70,50,35,.18);background:#f4eadc}
+  .note-summary .post-meta{margin-bottom:8px}
+  .note-summary .post-title{margin-bottom:8px;font-size:clamp(21px,2.5vw,27px)}
+  .note-hint{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--rose);letter-spacing:.04em}
+  .note-hint-close{display:none}
+  .note-details[open] .note-hint-open{display:none}
+  .note-details[open] .note-hint-close{display:inline}
+  .note-chevron{font-size:22px;color:var(--rose);text-align:center;transition:transform .25s ease}
+  .note-details[open] .note-chevron{transform:rotate(180deg)}
+  .note-body{padding:24px 0 0 132px}
+  .note-body .post-body p{font-size:15.5px;margin-bottom:16px}
+  .note-details[open] .note-cover{box-shadow:0 16px 30px rgba(70,50,35,.22)}
 
   /* 联系 */
   .contact{background:linear-gradient(135deg,#38473c 0%,#4f6656 55%,#8a5d4d 135%);color:#fff;border-radius:28px;padding:54px 52px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden}
@@ -181,6 +197,9 @@
     .essay{grid-template-columns:68px 1fr;gap:14px}
     .essay-arrow{display:none}
     .essay-date b{font-size:19px}
+    .note-summary{grid-template-columns:72px minmax(0,1fr) 24px;gap:14px}
+    .note-cover{width:72px;border-radius:8px}
+    .note-body{padding-left:86px}
   }
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
@@ -418,15 +437,30 @@
       '<h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
       (it.image ? '<div class="moment-photo"><img src="' + esc(it.image) + '" alt="' + esc(it.title || '') + '" loading="lazy"></div>' : '') + '</div>'
     ));
-    // 读书笔记（整篇铺开）
-    fillList('notesGrid', data.notes, '还没有读书笔记，去 content.json 里添加吧', (it) => (
-      '<article class="post reveal">' +
-      '<div class="post-meta">' + esc([it.author, (it.tags || []).join(' · ')].filter(Boolean).join(' · ')) + '</div>' +
-      '<h3 class="post-title">' + esc(it.title) + '</h3>' +
-      '<div class="post-body">' + para(it.content || it.review) + '</div>' +
-      (it.link ? '<a class="post-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">展开阅读 →</a>' : '') +
-      '</article>'
-    ));
+    // 读书笔记：有封面的笔记默认折叠，点击书封区域展开
+    fillList('notesGrid', data.notes, '还没有读书笔记，去 content.json 里添加吧', (it) => {
+      const meta = esc([it.author, (it.tags || []).join(' · ')].filter(Boolean).join(' · '));
+      const body = '<div class="post-body">' + para(it.content || it.review) + '</div>' +
+        (it.link ? '<a class="post-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">展开阅读 →</a>' : '');
+      if (it.image) {
+        return '<details class="post note-details reveal">' +
+          '<summary class="note-summary">' +
+          '<img class="note-cover" src="' + esc(it.image) + '" alt="' + esc(it.title || '') + '书封" loading="lazy">' +
+          '<div><div class="post-meta">' + meta + '</div>' +
+          '<h3 class="post-title">' + esc(it.title) + '</h3>' +
+          '<span class="note-hint"><span class="note-hint-open">点开阅读</span><span class="note-hint-close">收起内容</span></span>' +
+          '</div>' +
+          '<span class="note-chevron" aria-hidden="true">⌄</span>' +
+          '</summary>' +
+          '<div class="note-body">' + body + '</div>' +
+          '</details>';
+      }
+      return '<article class="post reveal">' +
+        '<div class="post-meta">' + meta + '</div>' +
+        '<h3 class="post-title">' + esc(it.title) + '</h3>' +
+        body +
+        '</article>';
+    });
     // 读书随笔（整篇铺开）
     essays = data.essays || [];
     const essayRoot = document.getElementById('essayList');
