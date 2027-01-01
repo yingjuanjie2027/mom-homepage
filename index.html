@@ -150,6 +150,24 @@
   footer .foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-bottom:12px}
   footer .foot-links a:hover{color:var(--ink)}
 
+
+  /* 图片与弹窗（内容文件支持） */
+  .life-photo{margin:-26px -24px 20px;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0;background:var(--sage-soft)}
+  .life-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .moment-photo{margin-top:14px;border-radius:14px;overflow:hidden;background:var(--sage-soft)}
+  .moment-photo img{width:100%;max-height:360px;object-fit:cover;display:block}
+  .postcard-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  .data-msg{text-align:center;color:var(--ink-soft);font-size:14px;padding:24px;background:var(--paper);border:1px dashed var(--line);border-radius:16px}
+  .modal{position:fixed;inset:0;z-index:90;background:rgba(44,42,40,.48);display:none;align-items:center;justify-content:center;padding:24px}
+  .modal.open{display:flex}
+  .modal-card{background:var(--paper);border-radius:24px;max-width:680px;width:100%;max-height:84vh;overflow:auto;padding:40px 40px 34px;position:relative;box-shadow:0 24px 60px rgba(30,25,20,.25)}
+  .modal-card .modal-meta{font-size:12.5px;color:var(--rose);margin-bottom:10px;letter-spacing:.04em}
+  .modal-card h3{font-family:var(--serif);font-size:24px;line-height:1.4;margin-bottom:18px}
+  .modal-card p{font-size:15.5px;color:var(--ink-soft);margin-bottom:16px;line-height:1.95}
+  .modal-card .modal-img{width:100%;border-radius:16px;margin-bottom:18px;display:block}
+  .modal-close{position:absolute;top:16px;right:18px;border:0;background:var(--rose-soft);color:var(--rose);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+  .modal-close:hover{background:var(--rose);color:#fff}
+
   /* 滚动显现 */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.7,.3,1)}
   .reveal.in{opacity:1;transform:none}
@@ -205,7 +223,7 @@
       </div>
     </div>
     <div class="postcard">
-      <div class="postcard-photo"><span>生活 · 孩子 · 书</span></div>
+      <div class="postcard-photo" id="coverPhoto"><span>生活 · 孩子 · 书</span></div>
       <div class="postcard-caption">
         <b>两个角色，同样认真</b>
         <span>记录本身，就是爱生活的方式</span>
@@ -259,26 +277,7 @@
       </div>
       <p class="sec-sub">记录那些看似普通、却让自己觉得幸福的小事。</p>
     </div>
-    <div class="life-grid">
-      <article class="life-card reveal">
-        <span class="life-tag">厨房</span>
-        <h3>一日三餐</h3>
-        <p>最近在学的新菜，孩子吃了说好吃的瞬间，比什么都让人开心。做饭这件事，也让我学会把心思放进日常。</p>
-        <div class="life-date">2027.01</div>
-      </article>
-      <article class="life-card reveal">
-        <span class="life-tag">家</span>
-        <h3>家里的角落</h3>
-        <p>阳台的花开了，书桌换了个朝向。把家收拾得舒服，自己的心也会跟着安静下来。</p>
-        <div class="life-date">2026.12</div>
-      </article>
-      <article class="life-card reveal">
-        <span class="life-tag">慢生活</span>
-        <h3>周末散散步</h3>
-        <p>不赶时间地走一走，看看路边的树和天空。回家写下几行字，一周的疲惫就散了大半。</p>
-        <div class="life-date">2026.12</div>
-      </article>
-    </div>
+    <div class="life-grid" id="lifeGrid"><div class="data-msg">正在加载内容…</div></div>
   </div>
 </section>
 
@@ -292,23 +291,7 @@
       </div>
       <p class="sec-sub">一天天长大的小片段，趁还记得，先记下来。</p>
     </div>
-    <div class="moments">
-      <div class="moment reveal">
-        <div class="moment-date">2026 · 12</div>
-        <h3>自己讲完了一本绘本</h3>
-        <p>从一开始支支吾吾，到能自己把故事讲完，还添了几句自己的想象。孩子的成长，就藏在这些不经意的小句子里面。</p>
-      </div>
-      <div class="moment reveal">
-        <div class="moment-date">2026 · 11</div>
-        <h3>第一次一起做小饼干</h3>
-        <p>面粉撒了一桌，但孩子特别认真。做完端给爸爸尝，眼睛亮亮的。这样的周末，希望能再多一些。</p>
-      </div>
-      <div class="moment reveal">
-        <div class="moment-date">2026 · 09</div>
-        <h3>学会自己整理小书包</h3>
-        <p>每天睡前自己把绘本和水壶装好。小小的习惯，慢慢来，坚持比催促更有力量。</p>
-      </div>
-    </div>
+    <div class="moments" id="kidList"><div class="data-msg">正在加载内容…</div></div>
   </div>
 </section>
 
@@ -322,36 +305,7 @@
       </div>
       <p class="sec-sub">读完一本书，留下几句自己的话。</p>
     </div>
-    <div class="notes-grid">
-      <article class="note reveal">
-        <div class="note-mark">“</div>
-        <h3>《历史的温度》</h3>
-        <div class="author">张玮（馒头大师）</div>
-        <p>原来历史人物也有血有肉、有犹豫有坚持。读的时候常常忘了时间，像听一位会讲故事的朋友，把那些课本上的名字讲成了活生生的人。</p>
-        <div class="note-tags"><span>历史</span><span>人物故事</span></div>
-      </article>
-      <article class="note reveal">
-        <div class="note-mark">“</div>
-        <h3>《穷爸爸富爸爸》</h3>
-        <div class="author">罗伯特·清崎</div>
-        <p>它让我重新想了想“钱”这件事：不是教人赚快钱，而是提醒自己分清楚什么是资产、什么是负债。对家里的开销和孩子的财商启蒙，都有启发。</p>
-        <div class="note-tags"><span>财商</span><span>观念</span></div>
-      </article>
-      <article class="note reveal">
-        <div class="note-mark">“</div>
-        <h3>《苏轼的朋友圈》</h3>
-        <div class="author">郭瑞祥</div>
-        <p>从苏轼和父母、兄弟、朋友的关系里，看一个人为什么能活得那么开阔。被贬也能好好吃饭、交朋友、写诗——这份豁达，值得慢慢学。</p>
-        <div class="note-tags"><span>人物</span><span>豁达</span></div>
-      </article>
-      <article class="note reveal">
-        <div class="note-mark">“</div>
-        <h3>《生活中的情绪心理学》</h3>
-        <div class="author">彭凯平</div>
-        <p>情绪不是要“管住”的，而是要“读懂”的。书里讲了很多日常就能用的小方法，陪孩子的时候，先接住自己的情绪，才更有余力去接住他的。</p>
-        <div class="note-tags"><span>情绪</span><span>心理学</span></div>
-      </article>
-    </div>
+    <div class="notes-grid" id="notesGrid"><div class="data-msg">正在加载内容…</div></div>
   </div>
 </section>
 
@@ -363,34 +317,9 @@
         <div class="sec-kicker">Weekly Reading</div>
         <h2 class="sec-title">读书随笔</h2>
       </div>
-      <p class="sec-sub">每周读一点、写一点：一本书，一段自己的感受。<br><span style="color:var(--rose);font-weight:500">每周更新一篇。</span></p>
+      <p class="sec-sub">每周读一点、写一点：一本书，一段自己的感受。<br><span style="color:var(--rose);font-weight:500">每周更新一篇，点击标题看全文。</span></p>
     </div>
-    <div class="essay-list reveal">
-      <a class="essay" href="#contact">
-        <div class="essay-date">2027<b>01.01</b></div>
-        <div>
-          <h3>读《苏轼的朋友圈》：一个人能走多远，看他身边有谁</h3>
-          <p>这一周翻完这本书，最打动我的是苏轼起起落落时，身边总有一群真朋友。</p>
-        </div>
-        <div class="essay-arrow">→</div>
-      </a>
-      <a class="essay" href="#contact">
-        <div class="essay-date">2026<b>12.25</b></div>
-        <div>
-          <h3>读《生活中的情绪心理学》：先接住情绪，再解决问题</h3>
-          <p>孩子发脾气时，我试着先说出他的感受，事情居然好办了很多。</p>
-        </div>
-        <div class="essay-arrow">→</div>
-      </a>
-      <a class="essay" href="#contact">
-        <div class="essay-date">2026<b>12.18</b></div>
-        <div>
-          <h3>读《穷爸爸富爸爸》：普通家庭最该教给孩子的财商</h3>
-          <p>不一定是买基金、买房子，而是从小分清「想要」和「需要」。</p>
-        </div>
-        <div class="essay-arrow">→</div>
-      </a>
-    </div>
+    <div class="essay-list reveal" id="essayList"><div class="data-msg">正在加载内容…</div></div>
   </div>
 </section>
 
@@ -405,15 +334,15 @@
       <div class="contact-links">
         <div class="contact-item">
           <i>✎</i>
-          <span><small>微信</small>待填写</span>
+          <span><small>微信</small><span id="contactWechat">待填写</span></span>
         </div>
         <div class="contact-item">
           <i>◈</i>
-          <span><small>公众号</small>待填写</span>
+          <span><small>公众号</small><span id="contactOfficial">待填写</span></span>
         </div>
         <div class="contact-item">
           <i>✉</i>
-          <span><small>邮箱</small>待填写</span>
+          <span><small>邮箱</small><span id="contactEmail">待填写</span></span>
         </div>
       </div>
     </div>
@@ -429,6 +358,15 @@
   </div>
 </footer>
 
+<div class="modal" id="essayModal" role="dialog" aria-modal="true" aria-label="随笔全文">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <div class="modal-meta" id="modalMeta"></div>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -437,14 +375,127 @@
   menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-  const io = new IntersectionObserver((entries) => {
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const placeholder = (msg) => '<div class="data-msg">' + esc(msg) + '</div>';
+
+  // 滚动显现
+  const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('in');
       io.unobserve(entry.target);
     });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }, { threshold: 0.1 }) : null;
+  function bindReveal(root) {
+    (root || document).querySelectorAll('.reveal').forEach(el => {
+      if (el.classList.contains('in')) return;
+      if (io) io.observe(el); else el.classList.add('in');
+    });
+  }
+  bindReveal();
+
+  // 读书随笔全文弹窗
+  const modal = document.getElementById('essayModal');
+  const modalMeta = document.getElementById('modalMeta');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  function openEssay(item) {
+    const d = splitDate(item.date);
+    modalMeta.textContent = [d.year, d.md].filter(Boolean).join(' · ');
+    modalTitle.textContent = item.title || '';
+    let html = '';
+    if (item.image) html += '<img class="modal-img" src="' + esc(item.image) + '" alt="">';
+    String(item.content || '').split(/\n+/).filter(s => s.trim()).forEach(p => { html += '<p>' + esc(p) + '</p>'; });
+    if (!html) html = '<p>' + esc(item.summary || '') + '</p>';
+    modalBody.innerHTML = html;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function splitDate(input) {
+    let d = String(input || '').trim().replace(/[.\/]/g, '-');
+    const m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (m) return { year: m[1], md: ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2) };
+    return { year: '', md: d };
+  }
+  function fillList(id, items, emptyText, renderItem) {
+    const root = document.getElementById(id);
+    if (!root) return;
+    root.innerHTML = (items && items.length) ? items.map(renderItem).join('') : placeholder(emptyText);
+    bindReveal(root);
+  }
+
+  let essays = [];
+  function render(data) {
+    data = data || {};
+    // 首屏封面图（可选）
+    if (data.coverImage) {
+      const photo = document.getElementById('coverPhoto');
+      photo.innerHTML = '<img src="' + esc(data.coverImage) + '" alt="生活 · 孩子 · 书">';
+    }
+    // 生活日常
+    fillList('lifeGrid', data.life, '还没有内容，去 content.json 里添加吧', (it) => (
+      '<article class="life-card reveal">' +
+      (it.image ? '<div class="life-photo"><img src="' + esc(it.image) + '" alt="' + esc(it.title || '') + '" loading="lazy"></div>' : '') +
+      '<span class="life-tag">' + esc(it.tag || '日常') + '</span>' +
+      '<h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
+      (it.date ? '<div class="life-date">' + esc(it.date) + '</div>' : '') + '</article>'
+    ));
+    // 孩子的日常
+    fillList('kidList', data.kid, '还没有内容，去 content.json 里添加吧', (it) => (
+      '<div class="moment reveal"><div class="moment-date">' + esc(it.date) + '</div>' +
+      '<h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
+      (it.image ? '<div class="moment-photo"><img src="' + esc(it.image) + '" alt="' + esc(it.title || '') + '" loading="lazy"></div>' : '') + '</div>'
+    ));
+    // 读书笔记
+    fillList('notesGrid', data.notes, '还没有读书笔记，去 content.json 里添加吧', (it) => (
+      '<article class="note reveal"><div class="note-mark">“</div>' +
+      '<h3>' + esc(it.title) + '</h3><div class="author">' + esc(it.author || '') + '</div>' +
+      '<p>' + esc(it.review || '') + '</p>' +
+      '<div class="note-tags">' + (it.tags || []).map(t => '<span>' + esc(t) + '</span>').join('') + '</div></article>'
+    ));
+    // 读书随笔
+    essays = data.essays || [];
+    const essayRoot = document.getElementById('essayList');
+    if (essayRoot) {
+      essayRoot.innerHTML = essays.length ? essays.map((it, i) => {
+        const d = splitDate(it.date);
+        return '<a class="essay" href="#" data-essay="' + i + '"><div class="essay-date">' + esc(d.year) + '<b>' + esc(d.md) + '</b></div>' +
+          '<div><h3>' + esc(it.title) + '</h3><p>' + esc(it.summary || '') + '</p></div><div class="essay-arrow">→</div></a>';
+      }).join('') : placeholder('还没有随笔，去 content.json 里添加吧');
+      essayRoot.onclick = (e) => {
+        const a = e.target.closest('[data-essay]');
+        if (!a) return;
+        e.preventDefault();
+        const item = essays[Number(a.getAttribute('data-essay'))];
+        if (!item) return;
+        if (item.content) openEssay(item);
+        else if (item.link) window.open(item.link, '_blank', 'noopener');
+        else location.hash = '#contact';
+      };
+    }
+    // 联系方式
+    const c = data.contact || {};
+    const fill = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+    fill('contactWechat', c.wechat);
+    fill('contactOfficial', c.official);
+    fill('contactEmail', c.email);
+  }
+
+  fetch('content.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(data => render(data))
+    .catch(err => {
+      const msg = '内容加载失败，请刷新页面重试（' + err.message + '）';
+      ['lifeGrid', 'kidList', 'notesGrid', 'essayList'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = placeholder(msg);
+      });
+    });
 </script>
 </body>
 </html>
