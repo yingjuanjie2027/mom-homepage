@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我 · 妈妈 ｜ 生活 · 孩子 · 读书</title>
+<meta name="description" content="一个妈妈的生活记录：日常、孩子的成长、读书笔记。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#fbf7f1;
+    --paper:#fffdfa;
+    --ink:#2c2a28;
+    --ink-soft:#68625c;
+    --ink-faint:#a39c94;
+    --line:#ebe3d8;
+    --sage:#6d8c74;
+    --sage-soft:#e7efe7;
+    --rose:#c48774;
+    --rose-soft:#f7e8e1;
+    --gold:#c79a4b;
+    --radius:20px;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --shadow:0 12px 30px rgba(60,50,40,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+
+  /* 导航 */
+  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(251,247,241,.86);border-bottom:1px solid rgba(235,227,216,.75)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:var(--serif);font-weight:900;font-size:20px;display:flex;align-items:center;gap:9px}
+  .logo-mark{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--rose));color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:var(--serif)}
+  .nav-links{display:flex;gap:24px;font-size:14px;color:var(--ink-soft);white-space:nowrap}
+  .nav-links a{position:relative;padding:4px 0;transition:color .2s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;border-radius:2px;background:var(--rose);transition:width .25s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{width:100%}
+  .menu-btn{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink);padding:6px}
+
+  /* 首屏 */
+  .hero{padding:100px 0 80px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-120px;top:-100px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(196,135,116,.14),transparent 66%);pointer-events:none}
+  .hero::after{content:"";position:absolute;left:-130px;bottom:-150px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(109,140,116,.13),transparent 68%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:56px;align-items:center;position:relative;z-index:1}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;color:var(--sage);background:var(--sage-soft);padding:6px 15px;border-radius:999px;margin-bottom:26px;font-weight:500}
+  .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,5.4vw,58px);line-height:1.28;margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--rose)}
+  .hero-desc{font-size:16.5px;color:var(--ink-soft);max-width:530px;margin-bottom:34px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:var(--sage);transform:translateY(-2px);box-shadow:0 10px 24px rgba(109,140,116,.25)}
+  .btn-ghost{border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+
+  .postcard{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px 14px 22px;box-shadow:var(--shadow);transform:rotate(-1.6deg);transition:transform .35s}
+  .postcard:hover{transform:rotate(0) translateY(-4px)}
+  .postcard-photo{aspect-ratio:4/3;border-radius:16px;background:linear-gradient(150deg,#a9bfa8 0%,#d9c3a8 55%,#d6a08d 120%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:16px}
+  .postcard-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 76% 20%,rgba(255,255,255,.35),transparent 46%)}
+  .postcard-photo span{font-family:var(--serif);color:#fff;font-size:15px;letter-spacing:.12em;position:relative;z-index:1;background:rgba(44,42,40,.22);padding:6px 14px;border-radius:999px}
+  .postcard-caption{text-align:center;padding:0 10px}
+  .postcard-caption b{font-family:var(--serif);font-size:18px;display:block;margin-bottom:4px}
+  .postcard-caption span{font-size:13px;color:var(--ink-soft)}
+
+  /* 区块 */
+  section{padding:74px 0;scroll-margin-top:66px}
+  .sec-head{margin-bottom:38px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .sec-kicker{font-size:12px;letter-spacing:.22em;color:var(--rose);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+  .sec-title{font-family:var(--serif);font-size:clamp(25px,3.4vw,34px);font-weight:900;line-height:1.3}
+  .sec-sub{color:var(--ink-soft);font-size:14.5px;max-width:430px}
+
+  /* 关于我 */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+  .about-text p{color:var(--ink-soft);font-size:15.5px;margin-bottom:18px}
+  .about-text p strong{color:var(--ink);font-weight:700}
+  .about-quote{border-left:3px solid var(--rose);padding:6px 0 6px 20px;margin:26px 0;font-family:var(--serif);font-size:18px;line-height:1.9;color:var(--ink)}
+  .about-facts{display:flex;flex-direction:column;gap:14px}
+  .fact{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:center;transition:transform .25s,box-shadow .25s}
+  .fact:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .fact-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--rose-soft);color:var(--rose)}
+  .fact:nth-child(2) .fact-icon{background:var(--sage-soft);color:var(--sage)}
+  .fact:nth-child(3) .fact-icon{background:#f6efdc;color:var(--gold)}
+  .fact b{display:block;font-size:15px}
+  .fact span{font-size:13px;color:var(--ink-soft)}
+
+  /* 生活日常 */
+  .life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .life-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+  .life-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .life-tag{font-size:12px;color:var(--rose);background:var(--rose-soft);display:inline-block;padding:3px 12px;border-radius:999px;margin-bottom:16px;align-self:flex-start}
+  .life-card h3{font-family:var(--serif);font-size:18.5px;margin-bottom:9px}
+  .life-card p{font-size:14.5px;color:var(--ink-soft);flex:1}
+  .life-date{font-size:12px;color:var(--ink-faint);margin-top:16px}
+
+  /* 孩子的日常 */
+  .moments{position:relative;padding-left:30px}
+  .moments::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;border-radius:2px;background:linear-gradient(to bottom,var(--rose-soft),var(--sage-soft))}
+  .moment{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin-bottom:18px;transition:transform .25s,box-shadow .25s}
+  .moment:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+  .moment::before{content:"";position:absolute;left:-30px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--rose)}
+  .moment:nth-child(2)::before{border-color:var(--sage)}
+  .moment:nth-child(3)::before{border-color:var(--gold)}
+  .moment-date{font-size:12.5px;color:var(--rose);font-weight:500;letter-spacing:.04em;margin-bottom:6px}
+  .moment h3{font-family:var(--serif);font-size:18px;margin-bottom:8px}
+  .moment p{font-size:14.5px;color:var(--ink-soft)}
+
+  /* 读书笔记 */
+  .notes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .note{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 22px;position:relative;transition:transform .25s,box-shadow .25s}
+  .note:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .note-mark{font-family:var(--serif);font-size:44px;line-height:1;color:var(--rose-soft);position:absolute;top:12px;right:20px;user-select:none}
+  .note h3{font-family:var(--serif);font-size:18px;margin-bottom:2px}
+  .note .author{font-size:12.5px;color:var(--ink-faint);margin-bottom:14px}
+  .note p{font-size:14.5px;color:var(--ink-soft);line-height:1.85}
+  .note-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .note-tags span{font-size:11.5px;color:var(--sage);background:var(--sage-soft);padding:2px 11px;border-radius:999px}
+
+  /* 读书随笔 */
+  .essay-list{border-top:1px solid var(--line)}
+  .essay{
+    display:grid;grid-template-columns:96px 1fr auto;gap:24px;align-items:center;
+    padding:24px 6px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s;
+  }
+  .essay:hover{background:rgba(255,253,250,.9);padding-left:16px}
+  .essay-date{font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em}
+  .essay-date b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:700;line-height:1.25}
+  .essay h3{font-size:17px;font-weight:500;margin-bottom:4px;transition:color .2s}
+  .essay:hover h3{color:var(--rose)}
+  .essay p{font-size:13.5px;color:var(--ink-soft)}
+  .essay-arrow{font-size:18px;color:var(--ink-faint);transition:transform .2s,color .2s}
+  .essay:hover .essay-arrow{transform:translateX(4px);color:var(--rose)}
+
+  /* 联系 */
+  .contact{background:linear-gradient(135deg,#38473c 0%,#4f6656 55%,#8a5d4d 135%);color:#fff;border-radius:28px;padding:54px 52px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden}
+  .contact::after{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 68%)}
+  .contact h2{font-family:var(--serif);font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:12px;line-height:1.35}
+  .contact p{color:rgba(255,255,255,.75);font-size:14.5px;max-width:440px}
+  .contact-links{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1;min-width:250px}
+  .contact-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:12px 16px;border-radius:14px;font-size:14px;transition:background .2s,transform .2s}
+  .contact-item:hover{background:rgba(255,255,255,.18);transform:translateX(4px)}
+  .contact-item i{font-style:normal;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .contact-item small{display:block;font-size:11px;color:rgba(255,255,255,.55);line-height:1.4}
+
+  footer{padding:34px 0 44px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:36px}
+  footer .foot-links{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-bottom:12px}
+  footer .foot-links a:hover{color:var(--ink)}
+
+  /* 滚动显现 */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero-grid,.about-grid,.contact{grid-template-columns:1fr}
+    .hero{padding:64px 0 52px}
+    .life-grid,.notes-grid{grid-template-columns:1fr}
+    .postcard{max-width:340px;margin:0 auto}
+    .nav-links{position:absolute;top:66px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 28px 16px;display:none}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 0;border-bottom:1px solid rgba(235,227,216,.7)}
+    .menu-btn{display:block}
+    .contact{padding:42px 26px}
+    .essay{grid-template-columns:68px 1fr;gap:14px}
+    .essay-arrow{display:none}
+    .essay-date b{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">我</span>我 · 妈妈</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">关于我</a>
+      <a href="#life">生活日常</a>
+      <a href="#kid">孩子的日常</a>
+      <a href="#notes">读书笔记</a>
+      <a href="#essays">读书随笔</a>
+      <a href="#contact">联系我</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">生活 · 孩子 · 读书</span>
+      <h1>你好，我是<em>我</em><br>也是<em>妈妈</em></h1>
+      <p class="hero-desc">这里记录我们家的日常：一餐一饭、孩子的成长片段，还有我读过书后留下的一点点想法。把日子过成想记住的样子。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#life">翻翻日常</a>
+        <a class="btn btn-ghost" href="#notes">看看读书笔记</a>
+      </div>
+    </div>
+    <div class="postcard">
+      <div class="postcard-photo"><span>生活 · 孩子 · 书</span></div>
+      <div class="postcard-caption">
+        <b>两个角色，同样认真</b>
+        <span>记录本身，就是爱生活的方式</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 关于我 ===== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">About</div>
+        <h2 class="sec-title">关于我</h2>
+      </div>
+      <p class="sec-sub">一个爱记录、爱读书，也在认真当妈妈的人。</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>我是一位妈妈，家里有一个正在长大的孩子。日常里围着孩子转，也在琐碎的日子中慢慢找到自己的节奏。</p>
+        <p>闲下来喜欢翻翻书，读到触动的地方会停下来想一想，写几句——这本书为什么打动我？它能用到生活里吗？日积月累，<strong>读书成了我给自己留的一点安静</strong>。</p>
+        <div class="about-quote">“把孩子的每一天、自己的每一份心情记下来，回头看时，都是宝藏。”</div>
+        <p>这个网站就是我的一个小本子：记生活，记孩子，也记读书时的那点感触。</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact reveal">
+          <div class="fact-icon">☀</div>
+          <div><b>记录生活</b><span>一餐一饭，一花一木，都值得被记住</span></div>
+        </div>
+        <div class="fact reveal">
+          <div class="fact-icon">✿</div>
+          <div><b>陪伴孩子</b><span>记录他/她长大的每一个小瞬间</span></div>
+        </div>
+        <div class="fact reveal">
+          <div class="fact-icon">☕</div>
+          <div><b>读书思考</b><span>读完留几句，书才真正变成自己的</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 生活日常 ===== -->
+<section id="life" style="background:rgba(255,253,250,.7);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Daily Life</div>
+        <h2 class="sec-title">生活日常</h2>
+      </div>
+      <p class="sec-sub">记录那些看似普通、却让自己觉得幸福的小事。</p>
+    </div>
+    <div class="life-grid">
+      <article class="life-card reveal">
+        <span class="life-tag">厨房</span>
+        <h3>一日三餐</h3>
+        <p>最近在学的新菜，孩子吃了说好吃的瞬间，比什么都让人开心。做饭这件事，也让我学会把心思放进日常。</p>
+        <div class="life-date">2027.01</div>
+      </article>
+      <article class="life-card reveal">
+        <span class="life-tag">家</span>
+        <h3>家里的角落</h3>
+        <p>阳台的花开了，书桌换了个朝向。把家收拾得舒服，自己的心也会跟着安静下来。</p>
+        <div class="life-date">2026.12</div>
+      </article>
+      <article class="life-card reveal">
+        <span class="life-tag">慢生活</span>
+        <h3>周末散散步</h3>
+        <p>不赶时间地走一走，看看路边的树和天空。回家写下几行字，一周的疲惫就散了大半。</p>
+        <div class="life-date">2026.12</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 孩子的日常 ===== -->
+<section id="kid">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Kid's Moments</div>
+        <h2 class="sec-title">孩子的日常</h2>
+      </div>
+      <p class="sec-sub">一天天长大的小片段，趁还记得，先记下来。</p>
+    </div>
+    <div class="moments">
+      <div class="moment reveal">
+        <div class="moment-date">2026 · 12</div>
+        <h3>自己讲完了一本绘本</h3>
+        <p>从一开始支支吾吾，到能自己把故事讲完，还添了几句自己的想象。孩子的成长，就藏在这些不经意的小句子里面。</p>
+      </div>
+      <div class="moment reveal">
+        <div class="moment-date">2026 · 11</div>
+        <h3>第一次一起做小饼干</h3>
+        <p>面粉撒了一桌，但孩子特别认真。做完端给爸爸尝，眼睛亮亮的。这样的周末，希望能再多一些。</p>
+      </div>
+      <div class="moment reveal">
+        <div class="moment-date">2026 · 09</div>
+        <h3>学会自己整理小书包</h3>
+        <p>每天睡前自己把绘本和水壶装好。小小的习惯，慢慢来，坚持比催促更有力量。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 读书笔记 ===== -->
+<section id="notes" style="background:rgba(255,253,250,.7);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Reading Notes</div>
+        <h2 class="sec-title">读书笔记</h2>
+      </div>
+      <p class="sec-sub">读完一本书，留下几句自己的话。</p>
+    </div>
+    <div class="notes-grid">
+      <article class="note reveal">
+        <div class="note-mark">“</div>
+        <h3>《历史的温度》</h3>
+        <div class="author">张玮（馒头大师）</div>
+        <p>原来历史人物也有血有肉、有犹豫有坚持。读的时候常常忘了时间，像听一位会讲故事的朋友，把那些课本上的名字讲成了活生生的人。</p>
+        <div class="note-tags"><span>历史</span><span>人物故事</span></div>
+      </article>
+      <article class="note reveal">
+        <div class="note-mark">“</div>
+        <h3>《穷爸爸富爸爸》</h3>
+        <div class="author">罗伯特·清崎</div>
+        <p>它让我重新想了想“钱”这件事：不是教人赚快钱，而是提醒自己分清楚什么是资产、什么是负债。对家里的开销和孩子的财商启蒙，都有启发。</p>
+        <div class="note-tags"><span>财商</span><span>观念</span></div>
+      </article>
+      <article class="note reveal">
+        <div class="note-mark">“</div>
+        <h3>《苏轼的朋友圈》</h3>
+        <div class="author">郭瑞祥</div>
+        <p>从苏轼和父母、兄弟、朋友的关系里，看一个人为什么能活得那么开阔。被贬也能好好吃饭、交朋友、写诗——这份豁达，值得慢慢学。</p>
+        <div class="note-tags"><span>人物</span><span>豁达</span></div>
+      </article>
+      <article class="note reveal">
+        <div class="note-mark">“</div>
+        <h3>《生活中的情绪心理学》</h3>
+        <div class="author">彭凯平</div>
+        <p>情绪不是要“管住”的，而是要“读懂”的。书里讲了很多日常就能用的小方法，陪孩子的时候，先接住自己的情绪，才更有余力去接住他的。</p>
+        <div class="note-tags"><span>情绪</span><span>心理学</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 读书随笔 ===== -->
+<section id="essays">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">Weekly Reading</div>
+        <h2 class="sec-title">读书随笔</h2>
+      </div>
+      <p class="sec-sub">每周读一点、写一点：一本书，一段自己的感受。<br><span style="color:var(--rose);font-weight:500">每周更新一篇。</span></p>
+    </div>
+    <div class="essay-list reveal">
+      <a class="essay" href="#contact">
+        <div class="essay-date">2027<b>01.01</b></div>
+        <div>
+          <h3>读《苏轼的朋友圈》：一个人能走多远，看他身边有谁</h3>
+          <p>这一周翻完这本书，最打动我的是苏轼起起落落时，身边总有一群真朋友。</p>
+        </div>
+        <div class="essay-arrow">→</div>
+      </a>
+      <a class="essay" href="#contact">
+        <div class="essay-date">2026<b>12.25</b></div>
+        <div>
+          <h3>读《生活中的情绪心理学》：先接住情绪，再解决问题</h3>
+          <p>孩子发脾气时，我试着先说出他的感受，事情居然好办了很多。</p>
+        </div>
+        <div class="essay-arrow">→</div>
+      </a>
+      <a class="essay" href="#contact">
+        <div class="essay-date">2026<b>12.18</b></div>
+        <div>
+          <h3>读《穷爸爸富爸爸》：普通家庭最该教给孩子的财商</h3>
+          <p>不一定是买基金、买房子，而是从小分清「想要」和「需要」。</p>
+        </div>
+        <div class="essay-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <h2>欢迎来聊聊天</h2>
+        <p>如果你也爱记录生活、喜欢读书，或者只是想聊聊孩子的事，欢迎加我。</p>
+      </div>
+      <div class="contact-links">
+        <div class="contact-item">
+          <i>✎</i>
+          <span><small>微信</small>待填写</span>
+        </div>
+        <div class="contact-item">
+          <i>◈</i>
+          <span><small>公众号</small>待填写</span>
+        </div>
+        <div class="contact-item">
+          <i>✉</i>
+          <span><small>邮箱</small>待填写</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="#about">关于我</a><a href="#life">生活日常</a><a href="#kid">孩子的日常</a><a href="#notes">读书笔记</a><a href="#essays">读书随笔</a><a href="#contact">联系我</a>
+    </div>
+    <div>© <span id="year"></span> 我 · 妈妈 · 认真生活，慢慢记录</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
