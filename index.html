@@ -109,31 +109,24 @@
   .moment h3{font-family:var(--serif);font-size:18px;margin-bottom:8px}
   .moment p{font-size:14.5px;color:var(--ink-soft)}
 
-  /* 读书笔记 */
-  .notes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .note{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 22px;position:relative;transition:transform .25s,box-shadow .25s}
-  .note:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .note-mark{font-family:var(--serif);font-size:44px;line-height:1;color:var(--rose-soft);position:absolute;top:12px;right:20px;user-select:none}
-  .note h3{font-family:var(--serif);font-size:18px;margin-bottom:2px}
-  .note .author{font-size:12.5px;color:var(--ink-faint);margin-bottom:14px}
-  .note p{font-size:14.5px;color:var(--ink-soft);line-height:1.85}
-  .note-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-  .note-tags span{font-size:11.5px;color:var(--sage);background:var(--sage-soft);padding:2px 11px;border-radius:999px}
-
-  /* 读书随笔 */
-  .essay-list{border-top:1px solid var(--line)}
-  .essay{
-    display:grid;grid-template-columns:96px 1fr auto;gap:24px;align-items:center;
-    padding:24px 6px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s;
+  /* 读书笔记 / 读书随笔：文章式整篇排版 */
+  .article-list{display:block;max-width:800px}
+  .post{padding:40px 0 44px;border-bottom:1px solid var(--line)}
+  .post:first-child{padding-top:6px}
+  .post:last-child{border-bottom:0;padding-bottom:6px}
+  .post-meta{font-size:12.5px;letter-spacing:.14em;color:var(--ink-faint);margin-bottom:14px}
+  .post-meta em{font-style:normal;color:var(--rose)}
+  .post-title{
+    font-family:var(--serif);font-size:clamp(24px,3.1vw,33px);font-weight:700;
+    line-height:1.45;letter-spacing:.01em;color:var(--ink);margin-bottom:24px;
   }
-  .essay:hover{background:rgba(255,253,250,.9);padding-left:16px}
-  .essay-date{font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em}
-  .essay-date b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:700;line-height:1.25}
-  .essay h3{font-size:17px;font-weight:500;margin-bottom:4px;transition:color .2s}
-  .essay:hover h3{color:var(--rose)}
-  .essay p{font-size:13.5px;color:var(--ink-soft)}
-  .essay-arrow{font-size:18px;color:var(--ink-faint);transition:transform .2s,color .2s}
-  .essay:hover .essay-arrow{transform:translateX(4px);color:var(--rose)}
+  .post-body p{font-size:16px;line-height:2.05;color:var(--ink-soft);margin-bottom:18px}
+  .post-body p:last-child{margin-bottom:0}
+  .post-img{width:100%;border-radius:16px;margin-bottom:22px;display:block}
+  .post-link{
+    display:inline-block;margin-top:18px;font-size:13.5px;color:var(--rose);
+    border-bottom:1px solid var(--rose-soft);padding-bottom:2px;
+  }
 
   /* 联系 */
   .contact{background:linear-gradient(135deg,#38473c 0%,#4f6656 55%,#8a5d4d 135%);color:#fff;border-radius:28px;padding:54px 52px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden}
@@ -305,7 +298,7 @@
       </div>
       <p class="sec-sub">读完一本书，留下几句自己的话。</p>
     </div>
-    <div class="notes-grid" id="notesGrid"><div class="data-msg">正在加载内容…</div></div>
+    <div class="article-list" id="notesGrid"><div class="data-msg">正在加载内容…</div></div>
   </div>
 </section>
 
@@ -317,9 +310,9 @@
         <div class="sec-kicker">Weekly Reading</div>
         <h2 class="sec-title">读书随笔</h2>
       </div>
-      <p class="sec-sub">每周读一点、写一点：一本书，一段自己的感受。<br><span style="color:var(--rose);font-weight:500">每周更新一篇，点击标题看全文。</span></p>
+      <p class="sec-sub">每周读一点、写一点：一本书，一段自己的感受。<br><span style="color:var(--rose);font-weight:500">每周更新一篇，全文就在下方。</span></p>
     </div>
-    <div class="essay-list reveal" id="essayList"><div class="data-msg">正在加载内容…</div></div>
+    <div class="article-list reveal" id="essayList"><div class="data-msg">正在加载内容…</div></div>
   </div>
 </section>
 
@@ -358,15 +351,6 @@
   </div>
 </footer>
 
-<div class="modal" id="essayModal" role="dialog" aria-modal="true" aria-label="随笔全文">
-  <div class="modal-card">
-    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
-    <div class="modal-meta" id="modalMeta"></div>
-    <h3 id="modalTitle"></h3>
-    <div id="modalBody"></div>
-  </div>
-</div>
-
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -376,6 +360,8 @@
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // 把一段文字按空行/换行拆成多个自然段
+  const para = (v) => String(v == null ? '' : v).split(/\n+/).map(s => s.trim()).filter(Boolean).map(s => '<p>' + esc(s) + '</p>').join('');
   const placeholder = (msg) => '<div class="data-msg">' + esc(msg) + '</div>';
 
   // 滚动显现
@@ -393,28 +379,6 @@
     });
   }
   bindReveal();
-
-  // 读书随笔全文弹窗
-  const modal = document.getElementById('essayModal');
-  const modalMeta = document.getElementById('modalMeta');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalBody = document.getElementById('modalBody');
-  function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
-  document.getElementById('modalClose').addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-  function openEssay(item) {
-    const d = splitDate(item.date);
-    modalMeta.textContent = [d.year, d.md].filter(Boolean).join(' · ');
-    modalTitle.textContent = item.title || '';
-    let html = '';
-    if (item.image) html += '<img class="modal-img" src="' + esc(item.image) + '" alt="">';
-    String(item.content || '').split(/\n+/).filter(s => s.trim()).forEach(p => { html += '<p>' + esc(p) + '</p>'; });
-    if (!html) html = '<p>' + esc(item.summary || '') + '</p>';
-    modalBody.innerHTML = html;
-    modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
 
   function splitDate(input) {
     let d = String(input || '').trim().replace(/[.\/]/g, '-');
@@ -451,32 +415,30 @@
       '<h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
       (it.image ? '<div class="moment-photo"><img src="' + esc(it.image) + '" alt="' + esc(it.title || '') + '" loading="lazy"></div>' : '') + '</div>'
     ));
-    // 读书笔记
+    // 读书笔记（整篇铺开）
     fillList('notesGrid', data.notes, '还没有读书笔记，去 content.json 里添加吧', (it) => (
-      '<article class="note reveal"><div class="note-mark">“</div>' +
-      '<h3>' + esc(it.title) + '</h3><div class="author">' + esc(it.author || '') + '</div>' +
-      '<p>' + esc(it.review || '') + '</p>' +
-      '<div class="note-tags">' + (it.tags || []).map(t => '<span>' + esc(t) + '</span>').join('') + '</div></article>'
+      '<article class="post reveal">' +
+      '<div class="post-meta">' + esc([it.author, (it.tags || []).join(' · ')].filter(Boolean).join(' · ')) + '</div>' +
+      '<h3 class="post-title">' + esc(it.title) + '</h3>' +
+      '<div class="post-body">' + para(it.content || it.review) + '</div>' +
+      (it.link ? '<a class="post-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">展开阅读 →</a>' : '') +
+      '</article>'
     ));
-    // 读书随笔
+    // 读书随笔（整篇铺开）
     essays = data.essays || [];
     const essayRoot = document.getElementById('essayList');
     if (essayRoot) {
-      essayRoot.innerHTML = essays.length ? essays.map((it, i) => {
+      essayRoot.innerHTML = essays.length ? essays.map((it) => {
         const d = splitDate(it.date);
-        return '<a class="essay" href="#" data-essay="' + i + '"><div class="essay-date">' + esc(d.year) + '<b>' + esc(d.md) + '</b></div>' +
-          '<div><h3>' + esc(it.title) + '</h3><p>' + esc(it.summary || '') + '</p></div><div class="essay-arrow">→</div></a>';
+        const meta = [d.year, d.md, it.kicker || '读书随笔'].filter(Boolean).join(' · ');
+        return '<article class="post reveal">' +
+          '<div class="post-meta">' + esc(meta) + '</div>' +
+          '<h3 class="post-title">' + esc(it.title) + '</h3>' +
+          (it.image ? '<img class="post-img" src="' + esc(it.image) + '" alt="" loading="lazy">' : '') +
+          '<div class="post-body">' + para(it.content || it.summary) + '</div>' +
+          (it.link ? '<a class="post-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">展开阅读 →</a>' : '') +
+          '</article>';
       }).join('') : placeholder('还没有随笔，去 content.json 里添加吧');
-      essayRoot.onclick = (e) => {
-        const a = e.target.closest('[data-essay]');
-        if (!a) return;
-        e.preventDefault();
-        const item = essays[Number(a.getAttribute('data-essay'))];
-        if (!item) return;
-        if (item.content) openEssay(item);
-        else if (item.link) window.open(item.link, '_blank', 'noopener');
-        else location.hash = '#contact';
-      };
     }
     // 联系方式
     const c = data.contact || {};
