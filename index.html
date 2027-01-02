@@ -490,6 +490,7 @@
           (it.link ? '<a class="post-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">展开阅读 →</a>' : '') +
           '</article>';
       }).join('') : placeholder('还没有随笔，去 content.json 里添加吧');
+      bindReveal(essayRoot);
     }
     // 联系方式
     const c = data.contact || {};
