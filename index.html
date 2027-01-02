@@ -468,10 +468,24 @@
       essayRoot.innerHTML = essays.length ? essays.map((it) => {
         const d = splitDate(it.date);
         const meta = [d.year, d.md, it.kicker || '读书随笔'].filter(Boolean).join(' · ');
+        const body = '<div class="post-body">' + para(it.content || it.summary) + '</div>' +
+          (it.link ? '<a class="post-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">展开阅读 →</a>' : '');
+        if (it.image) {
+          return '<details class="post note-details reveal">' +
+            '<summary class="note-summary">' +
+            '<img class="note-cover" src="' + esc(it.image) + '" alt="' + esc(it.title || '') + '书封" loading="lazy">' +
+            '<div><div class="post-meta">' + esc(meta) + '</div>' +
+            '<h3 class="post-title">' + esc(it.title) + '</h3>' +
+            '<span class="note-hint"><span class="note-hint-open">点开阅读</span><span class="note-hint-close">收起内容</span></span>' +
+            '</div>' +
+            '<span class="note-chevron" aria-hidden="true">⌄</span>' +
+            '</summary>' +
+            '<div class="note-body">' + body + '</div>' +
+            '</details>';
+        }
         return '<article class="post reveal">' +
           '<div class="post-meta">' + esc(meta) + '</div>' +
           '<h3 class="post-title">' + esc(it.title) + '</h3>' +
-          (it.image ? '<img class="post-img" src="' + esc(it.image) + '" alt="" loading="lazy">' : '') +
           '<div class="post-body">' + para(it.content || it.summary) + '</div>' +
           (it.link ? '<a class="post-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">展开阅读 →</a>' : '') +
           '</article>';
